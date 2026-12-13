@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APEX STUDIO — Build your machine</title>
+<meta name="description" content="An interactive car and motorcycle build studio: paint, wheels, aero, stance, engine and power. Every part changes the machine and the numbers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d11'/%3E%3Cpath d='M7 21l5-11h4l5 11h-3.4l-.9-2.2h-5.4L10.4 21H7zm4.8-4.6h3.4l-1.7-4.2-1.7 4.2z' fill='%23ff4d2e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">APEX<span class="slash">/</span>STUDIO</span>
+  </div>
+
+  <button class="model-btn" id="modelBtn" aria-haspopup="dialog">
+    <span class="model-btn-kicker">Machine</span>
+    <span class="model-btn-name" id="modelBtnName">—</span>
+    <svg viewBox="0 0 24 24" class="model-btn-chev" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <div class="build-field">
+    <label for="buildName">Build</label>
+    <input id="buildName" value="Midnight Run" maxlength="22" spellcheck="false" autocomplete="off">
+  </div>
+
+  <div class="topbar-actions">
+    <button class="btn ghost" id="randomBtn" title="Surprise me (R)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l10 10h3M4 17h3L17 7h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4" cy="7" r="1.6" fill="currentColor"/><circle cx="4" cy="17" r="1.6" fill="currentColor"/><circle cx="20" cy="7" r="1.6" fill="currentColor"/><circle cx="20" cy="17" r="1.6" fill="currentColor"/></svg>
+      <span>Random</span>
+    </button>
+    <button class="btn ghost" id="shareBtn" title="Copy build link">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Share</span>
+    </button>
+    <button class="btn primary" id="saveBtn" title="Save a picture of your build">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-3.5-3.5M12 14l3.5-3.5M5 17v2h14v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Save image</span>
+    </button>
+  </div>
+</header>
+
+<main class="app">
+  <nav class="rail" id="rail" aria-label="Categories"></nav>
+
+  <section class="stage">
+    <div class="stage-hud">
+      <div class="hud-tags">
+        <span class="tag" id="segTag">Coupe</span>
+        <span class="tag" id="driveTag">RWD</span>
+        <span class="tag" id="engineTag">3.0 I6 · NA</span>
+      </div>
+      <div class="hud-actions">
+        <div class="seg" role="group" aria-label="View">
+          <button class="seg-btn on" data-view="exterior">Exterior</button>
+          <button class="seg-btn" data-view="interior">Interior</button>
+        </div>
+        <button class="mini-btn" id="airBtn" aria-pressed="true" title="Toggle airflow view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a3 3 0 10-3-3M3 13h15a3 3 0 11-3 3M3 17h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>Airflow</span>
+        </button>
+        <button class="mini-btn" id="resetBtn" title="Reset build">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1013.6-5.7M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="car-wrap">
+      <div class="car-glow" id="carGlow" aria-hidden="true"></div>
+      <div id="carStage" class="car-stage" role="img" aria-label="Your build preview"></div>
+      <div class="car-floor" aria-hidden="true"></div>
+      <div class="badge-plate" id="plate" aria-hidden="true">
+        <span class="plate-label">APEX STUDIO</span>
+        <span class="plate-name" id="plateName">Midnight Run</span>
+      </div>
+    </div>
+
+    <div class="gauges" id="gauges"></div>
+  </section>
+
+  <aside class="panel" id="panel">
+    <div class="panel-head">
+      <div>
+        <h2 id="catTitle">Paint</h2>
+        <p id="catSub">Colour is the first thing people see.</p>
+      </div>
+      <span class="panel-count" id="catCount"></span>
+    </div>
+    <div class="options" id="options"></div>
+  </aside>
+</main>
+
+<div class="modal" id="modelModal" role="dialog" aria-modal="true" aria-labelledby="modelTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h2 id="modelTitle">Choose your machine</h2>
+        <p>Cars, trucks and bikes. Every one has its own engine, weight and character.</p>
+      </div>
+      <button class="icon-btn" id="modalClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="model-grid" id="modelGrid"></div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="arcGrad" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ff4d2e"/><stop offset="100%" stop-color="#ffb03a"/>
+  </linearGradient>
+</defs></svg>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="exportCanvas" hidden></canvas>
+
+<script src="data.js"></script>
+<script src="render.js"></script>
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
