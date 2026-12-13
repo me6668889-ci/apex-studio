@@ -398,10 +398,12 @@ function buildCar(model, state, o){
     <ellipse cx="${sh.front.x-64}" cy="${sh.beltY+34}" rx="16" ry="5" fill="#0a0d11" opacity=".55"/>` : ''}
     ${sh.lines.map(d=>`<path d="${d}" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="1.6"/>`).join('')}
     ${!isMoto ? `<rect x="${sh.handle.x}" y="${sh.handle.y}" width="${sh.handle.w}" height="${sh.handle.h}" rx="3" fill="${lighten(base,.35)}" opacity=".9"/>` : ''}
-    <path d="${sh.tail}" fill="url(#tailLight)" stroke="#3a0a08" stroke-width="1.2"/>
-    <path d="${sh.tail}" fill="#ff6a5c" opacity=".5" filter="url(#headGlow)"/>
-    <path d="${sh.head}" fill="url(#headLight)" stroke="#2a3138" stroke-width="1.1"/>
-    <path d="${sh.head}" fill="#ffffff" opacity=".7" filter="url(#headGlow)"/>
+    <g clip-path="url(#bodyClip)">
+      <path d="${sh.tail}" fill="url(#tailLight)" stroke="#3a0a08" stroke-width="1.2"/>
+      <path d="${sh.tail}" fill="#ff6a5c" opacity=".45" filter="url(#headGlow)"/>
+      <path d="${sh.head}" fill="url(#headLight)" stroke="#2a3138" stroke-width="1.1"/>
+      <path d="${sh.head}" fill="#ffffff" opacity=".65" filter="url(#headGlow)"/>
+    </g>
     ${sh.intake ? `<path d="${sh.intake}" fill="#0a0c10"/>` : ''}
     ${!isMoto ? `<g clip-path="url(#bodyClip)">
       <path d="M ${sh.skirt.x1-70},${sh.skirt.y-26} L ${sh.skirt.x1-70},${sh.skirt.y} L ${sh.skirt.x2+70},${sh.skirt.y} L ${sh.skirt.x2+70},${sh.skirt.y-10} Z" fill="#0a0d11" opacity=".5"/>
