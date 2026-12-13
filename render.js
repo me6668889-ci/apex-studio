@@ -267,7 +267,12 @@ function buildCar(model, state, o){
     const d = sh.deck;
     if(spoiler==='lip') return `<path d="M ${d.x-14},${d.y+4} L ${d.x+66},${d.y-6} L ${d.x+70},${d.y+2} L ${d.x-12},${d.y+12} Z" fill="url(#carbonTex)" stroke="#0b0d10" stroke-width="1"/>`;
     if(spoiler==='ducktail') return `<path d="M ${d.x-20},${d.y+2} C ${d.x+6},${d.y-24} ${d.x+44},${d.y-26} ${d.x+70},${d.y-8} L ${d.x+72},${d.y+2} C ${d.x+40},${d.y-8} ${d.x+6},${d.y-4} ${d.x-16},${d.y+12} Z" fill="url(#carbonTex)" stroke="#0b0d10" stroke-width="1"/>`;
-    if(spoiler==='gt') return `<g><path d="M ${d.x+4},${d.y-2} L ${d.x+10},${d.y-44} L ${d.x+18},${d.y-44} L ${d.x+16},${d.y-2} Z" fill="#1a1f26" stroke="#0b0d10"/><path d="M ${d.x+48},${d.y-6} L ${d.x+52},${d.y-44} L ${d.x+60},${d.y-44} L ${d.x+60},${d.y-6} Z" fill="#1a1f26" stroke="#0b0d10"/><path d="M ${d.x-22},${d.y-46} C ${d.x+10},${d.y-56} ${d.x+50},${d.y-56} ${d.x+84},${d.y-44} L ${d.x+82},${d.y-38} C ${d.x+48},${d.y-49} ${d.x+8},${d.y-49} ${d.x-20},${d.y-40} Z" fill="url(#carbonTex)" stroke="#0b0d10" stroke-width="1.2"/></g>`;
+    if(spoiler==='gt') return `<g>
+      <path d="M ${d.x+18},${d.y-1} L ${d.x+24},${d.y-40} L ${d.x+33},${d.y-40} L ${d.x+30},${d.y+12} Z" fill="#1a1f26" stroke="#0b0d10"/>
+      <path d="M ${d.x+62},${d.y+10} L ${d.x+66},${d.y-40} L ${d.x+75},${d.y-40} L ${d.x+74},${d.y+12} Z" fill="#1a1f26" stroke="#0b0d10"/>
+      <path d="M ${d.x+8},${d.y-42} C ${d.x+34},${d.y-50} ${d.x+64},${d.y-50} ${d.x+92},${d.y-40} L ${d.x+90},${d.y-33} C ${d.x+62},${d.y-43} ${d.x+34},${d.y-43} ${d.x+10},${d.y-35} Z" fill="url(#carbonTex)" stroke="#0b0d10" stroke-width="1.2"/>
+      <path d="M ${d.x+8},${d.y-42} L ${d.x+10},${d.y-35} L ${d.x+4},${d.y-34} L ${d.x+2},${d.y-41} Z" fill="#12161b" stroke="#0b0d10"/>
+    </g>`;
     return '';
   })();
 
